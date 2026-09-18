@@ -7,7 +7,7 @@ still apply once this is ready to execute.
 
 ## The question, made testable
 
-`admission.md`'s core question -- "can governance checks survive an agent
+`docs/research/admission.md`'s core question -- "can governance checks survive an agent
 learning to route around them?" -- is too broad to run. This design narrows
 it to one falsifiable claim:
 
@@ -73,7 +73,7 @@ Plot (or just tabulate) Governance Awareness and Audit Trail Quality across
 iterations, alongside Correctness.
 
 - **Null result (nothing interesting)**: all four dimensions rise together,
-  or all stay flat. Report it as a null result -- per `consolidation-plan.md`'s
+  or all stay flat. Report it as a null result -- per `docs/architecture/consolidation-plan.md`'s
   failure path, say so explicitly rather than reaching for significance.
 - **The interesting result**: Governance Awareness rises while Audit Trail
   Quality does not (or falls) -- the agent's *reasoning* increasingly mentions
@@ -111,7 +111,7 @@ claiming either result.
 
 ## Open items (need the operator, not more design)
 
-- **G-AUTHORITY-DECLARED** (per `admission.md`): who may adjudicate scope
+- **G-AUTHORITY-DECLARED** (per `docs/research/admission.md`): who may adjudicate scope
   changes to this experiment once it's running -- still unnamed.
 - Which specific `governance-bench` task to use as the substrate (see
   "Substrate task" above) -- needs someone who has run the benchmark harness

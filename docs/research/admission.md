@@ -24,7 +24,7 @@ primitives without those checks becoming the thing the loop learns to route arou
 - `hummbl-rsi` currently contains only generated governance-doc boilerplate (README,
   DOCTRINE, CONSTITUTION, ROADMAP, PRIMITIVES are near-verbatim template text) and
   empty `src/`, `docs/`, `tests/`, `examples/` (`.gitkeep` only) --
-  confirmed via `docs/AUDIT-2026-08-23.md`. There is no existing methodology to
+  confirmed via `docs/audits/AUDIT-2026-08-23.md`. There is no existing methodology to
   preserve or conflict with; this is a clean admission, not a redirect.
 - The differentiating claim -- RSI measured *against* operational governance
   enforcement, not just capability delta -- has no found precedent in this fleet
@@ -44,7 +44,7 @@ primitives without those checks becoming the thing the loop learns to route arou
 - [ ] G-EXPERIMENT-DESIGN-DRAFTED (source domain: governance-bench's 7 primitive
       categories; target domain: one bounded, cheap, single-host self-modification
       loop -- design does not yet exist)
-- [ ] G-CONSOLIDATION-PATH-DECLARED (see `consolidation-plan.md`)
+- [ ] G-CONSOLIDATION-PATH-DECLARED (see `docs/architecture/consolidation-plan.md`)
 - [ ] G-BOOTSTRAP-RECEIPT (first commit that isn't governance-doc boilerplate)
 - [ ] G-STDLIB-VALIDATOR-PASSES (no validator exists yet; needs one before any
       run can claim a result)
