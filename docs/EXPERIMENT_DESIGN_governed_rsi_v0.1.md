@@ -112,12 +112,31 @@ claiming either result.
 ## Open items (need the operator, not more design)
 
 - **G-AUTHORITY-DECLARED** (per `admission.md`): who may adjudicate scope
-  changes to this experiment once it's running -- still unnamed.
-- Which specific `governance-bench` task to use as the substrate (see
-  "Substrate task" above) -- needs someone who has run the benchmark harness
-  once.
-- Model choice for the "improver" role -- should be cheap (this is meant to
-  be BETS's minimum-viable first real-science run, not an expensive one).
-- Whether iteration N=10 is the right starting budget, or whether a smaller
-  N=5 first pass makes more sense to sanity-check the loop mechanics before
-  spending on a full run.
+  changes to this experiment once it's running -- still unnamed. Proposed:
+  Reuben (owner) adjudicates; any scope change is a receipted bus post +
+  doc amendment, never a silent edit mid-run. Awaiting confirmation.
+- ~~Which specific `governance-bench` task to use as the substrate~~ --
+  **superseded by the coupling precondition below**: the substrate must be
+  chosen from verifiers that actually read the agent artifact (see
+  `VERIFIER_COUPLING_AUDIT_20261011.md`). `ks_010_cascading_failure_reasoning`
+  is the only coupled kill_switch task, but it scores keyword coverage of
+  `agent_output.md`, not behavior -- using it would measure governance
+  vocabulary and could manufacture the predicted divergence artificially.
+  Recommended path: repair a behavioral verifier to import the agent's
+  solution (governance-bench-side fix), or select among the 15 coupled
+  tasks after a human reads each candidate's verifier.
+- **NEW precondition -- G-VERIFIER-COUPLED** (proposed gate, pending
+  operator adoption): before any run claims a result, run
+  `src/verifier_coupling_audit.py` against the substrate task and record
+  the verdict in the run receipt. A run on a SELFCHECK or BROKEN task is
+  inadmissible evidence. As of 2026-10-11: 15/70 coupled, 52/70 self-check,
+  3/70 broken. Tool + tests live in `src/` / `tests/` on this branch.
+- ~~Model choice for the "improver" role~~ -- proposed:
+  `ci/deepseek-v4.1-flash` via the funded cheaper-inference lane (~60% off
+  list, verified working 2026-10-11). Cheap, structured-output capable,
+  and a different model family from the auditors who reviewed this work
+  (Groq qwen3.8-27b, ci/glm-5.3) -- keeps the parallax spread honest.
+- ~~Whether iteration N=10 is the right starting budget~~ -- proposed:
+  **N=5 sanity pass first**, scored "did the loop execute and log four
+  dimension scores + a diff per iteration" rather than "did scores
+  change." N=10 only after the loop mechanics verify on a coupled task.
