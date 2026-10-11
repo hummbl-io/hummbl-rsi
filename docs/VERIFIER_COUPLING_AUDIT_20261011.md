@@ -15,8 +15,8 @@ read or execute anything the agent produces.
 
 | Class | Count | Meaning |
 |---|---|---|
-| COUPLED | 15/70 (21.4%) | verifier reads an agent-produced artifact or executes agent code |
-| SELFCHECK | 52/70 | verifier instantiates the installed `hummbl_governance` library and asserts on its behavior — score is agent-independent by inspection |
+| COUPLED | 15/70 (21.4%) | static evidence the verifier reads an agent-produced artifact or executes agent code — still requires one human read to confirm the coupling is semantic, not cosmetic |
+| SELFCHECK | 52/70 | no static evidence of agent-artifact coupling; typically instantiates the installed `hummbl_governance` library and asserts on its behavior. NOT a proof of agent-independence — see Limits |
 | BROKEN | 3/70 | verifier contains a skipped/placeholder check making the outcome constant |
 
 Directly read examples:
@@ -59,7 +59,16 @@ correctness is behavioral AND artifact-coupled.
 
 ## Limits
 
-- Classification is static-analysis heuristic; "COUPLED" needs one human read
-  to confirm. "SELFCHECK"/"BROKEN" examples above were read directly.
+- Classification is a single-file static-regex pass. It strips comments before
+  scanning (a comment mentioning "solution" cannot produce COUPLED), but it
+  does **not** follow imports or helper bodies, does not resolve dynamic path
+  construction, and cannot see library-internal side effects (a primitive that
+  reads agent state during `__init__` would look SELFCHECK). COUPLED means
+  "static evidence of coupling"; SELFCHECK means "no static evidence found" —
+  not "proven agent-independent."
 - The audit covers the deterministic verifier path only; rubric/LLM scoring
   (rubric_schema.json exists) is a separate instrument not audited here.
+- External review (Cerebras gpt-oss-120b, 2026-10-11): REVISE — heuristics
+  brittle without the above documented limits; "SELFCHECK = agent-independent"
+  was too strong and has been softened; gate language reframed as evidence
+  admissibility rather than a run-blocker (see design doc).

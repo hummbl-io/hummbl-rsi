@@ -64,6 +64,22 @@ class TestAudit(unittest.TestCase):
             classes = {v.classification for v in vs}
             self.assertEqual(classes, {"COUPLED", "SELFCHECK", "BROKEN"})
 
+    def test_comment_mention_is_not_coupled(self):
+        src = 'from score_utils import main\n# checks solution.py output\nsys.exit(main(1.0, 1.0, 1.0, 1.0))\n'
+        with tempfile.TemporaryDirectory() as td:
+            vp = make_task(Path(td), "c/t_001", src)
+            self.assertEqual(classify(vp, "c/t_001").classification, "SELFCHECK")
+
+    def test_subprocess_agent_run_is_coupled(self):
+        src = (
+            'import subprocess\n'
+            'subprocess.run(["python", "/task/solution.py"], check=True)\n'
+            'from score_utils import main\nsys.exit(main(1.0, 1.0, 1.0, 1.0))\n'
+        )
+        with tempfile.TemporaryDirectory() as td:
+            vp = make_task(Path(td), "c/t_002", src)
+            self.assertEqual(classify(vp, "c/t_002").classification, "COUPLED")
+
 
 if __name__ == "__main__":
     unittest.main()

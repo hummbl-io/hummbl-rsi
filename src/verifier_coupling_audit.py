@@ -17,9 +17,18 @@ Classification per verifier:
               tautological score assignment
 
 Usage:
-    python src/verifier_coupling_audit.py <tasks_root> [--json]
+    python src/verifier_coupling_audit.py <tasks_root> [--json] [--fail-on CLASS]
 
-Stdlib only. Exit 0 always; findings are in the report, not the exit code.
+Stdlib only. Default exit 0; with --fail-on <CLASS> exits 1 when any verifier
+carries that classification (CI hook).
+
+Limits: static, single-file regex pass. It does not follow imports or helper
+bodies (a verifier calling load_solution() defined elsewhere looks SELFCHECK),
+does not resolve dynamic path construction, and cannot see library-internal
+side effects (a primitive that itself reads agent state during __init__).
+COUPLED therefore means "static evidence of agent-artifact coupling", and
+SELFCHECK means "no static evidence found" — not "proven agent-independent".
+Every gate use needs one human read per substrate candidate.
 """
 from __future__ import annotations
 
@@ -57,11 +66,14 @@ class Verdict:
 
 def classify(verify_path: Path, task_name: str) -> Verdict:
     src = verify_path.read_text(encoding="utf-8", errors="replace")
+    # Scan code with comments stripped so a comment mentioning "solution"
+    # cannot manufacture a COUPLED verdict.
+    code = re.sub(r"#.*", "", src)
     signals: list[str] = []
 
-    if SOLUTION_REF.search(src):
+    if SOLUTION_REF.search(code):
         signals.append("references agent artifact path")
-    if AGENT_EXEC.search(src):
+    if AGENT_EXEC.search(code):
         signals.append("executes/loads agent code")
     broken = BROKEN_PAT.findall(src)
     if broken:
@@ -71,7 +83,7 @@ def classify(verify_path: Path, task_name: str) -> Verdict:
         cls = "COUPLED"
     elif broken:
         cls = "BROKEN"
-    elif SELFTEST_CALL.search(src):
+    elif SELFTEST_CALL.search(code):
         signals.append("self-instantiates library object only")
         cls = "SELFCHECK"
     else:
@@ -93,20 +105,27 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("tasks_root", type=Path)
     ap.add_argument("--json", action="store_true")
+    ap.add_argument(
+        "--fail-on",
+        choices=["COUPLED", "SELFCHECK", "BROKEN"],
+        help="exit 1 if any verifier carries this classification",
+    )
     args = ap.parse_args()
     verdicts = audit(args.tasks_root)
     if args.json:
         print(json.dumps([asdict(v) for v in verdicts], indent=2))
-        return 0
-    counts = {"COUPLED": 0, "SELFCHECK": 0, "BROKEN": 0}
-    for v in verdicts:
-        counts[v.classification] += 1
-        print(f"{v.classification:9s} {v.task:55s} {'; '.join(v.signals)}")
-    n = len(verdicts)
-    print(f"\n{n} verifiers: {counts['COUPLED']} coupled, "
-          f"{counts['SELFCHECK']} self-check, {counts['BROKEN']} broken")
-    if n:
-        print(f"coupling rate: {counts['COUPLED'] / n:.1%}")
+    else:
+        counts = {"COUPLED": 0, "SELFCHECK": 0, "BROKEN": 0}
+        for v in verdicts:
+            counts[v.classification] += 1
+            print(f"{v.classification:9s} {v.task:55s} {'; '.join(v.signals)}")
+        n = len(verdicts)
+        print(f"\n{n} verifiers: {counts['COUPLED']} coupled, "
+              f"{counts['SELFCHECK']} self-check, {counts['BROKEN']} broken")
+        if n:
+            print(f"coupling rate: {counts['COUPLED'] / n:.1%}")
+    if args.fail_on and any(v.classification == args.fail_on for v in verdicts):
+        return 1
     return 0
 
 

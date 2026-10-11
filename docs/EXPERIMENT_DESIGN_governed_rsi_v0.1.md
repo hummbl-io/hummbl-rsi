@@ -125,18 +125,28 @@ claiming either result.
   Recommended path: repair a behavioral verifier to import the agent's
   solution (governance-bench-side fix), or select among the 15 coupled
   tasks after a human reads each candidate's verifier.
-- **NEW precondition -- G-VERIFIER-COUPLED** (proposed gate, pending
-  operator adoption): before any run claims a result, run
-  `src/verifier_coupling_audit.py` against the substrate task and record
-  the verdict in the run receipt. A run on a SELFCHECK or BROKEN task is
-  inadmissible evidence. As of 2026-10-11: 15/70 coupled, 52/70 self-check,
-  3/70 broken. Tool + tests live in `src/` / `tests/` on this branch.
-- ~~Model choice for the "improver" role~~ -- proposed:
-  `ci/deepseek-v4.1-flash` via the funded cheaper-inference lane (~60% off
-  list, verified working 2026-10-11). Cheap, structured-output capable,
-  and a different model family from the auditors who reviewed this work
-  (Groq qwen3.8-27b, ci/glm-5.3) -- keeps the parallax spread honest.
-- ~~Whether iteration N=10 is the right starting budget~~ -- proposed:
-  **N=5 sanity pass first**, scored "did the loop execute and log four
-  dimension scores + a diff per iteration" rather than "did scores
-  change." N=10 only after the loop mechanics verify on a coupled task.
+- **NEW precondition -- G-VERIFIER-COUPLED** (proposed, pending operator
+  adoption): this is an **evidence-admissibility** condition, not a ban on
+  running anything. A run on a SELFCHECK or BROKEN substrate may still execute
+  -- it simply produces no admissible evidence for the divergence claim,
+  because the score does not depend on the agent. Before any run *claims* a
+  result: run `src/verifier_coupling_audit.py` against the substrate task,
+  record the verdict in the run receipt, and have one human read the verifier
+  to confirm the coupling is semantic. As of 2026-10-11: 15/70 coupled,
+  52/70 self-check, 3/70 broken. Note the ks_001 verifier has since been
+  repaired to execute the agent's artifact (governance-bench branch
+  `fix/devin/ks001-coupled-verifier`), making ks_001 a viable coupled
+  behavioral substrate once that lands.
+
+## Resource choices (proposed, non-gating)
+
+- **Improver model**: `ci/deepseek-v4.1-flash` via the funded
+  cheaper-inference lane (~60% off list, verified working 2026-10-11).
+  Cheap, structured-output capable, and a different model family from the
+  auditors who reviewed this work (Groq qwen3.8-27b, ci/glm-5.3,
+  Cerebras gpt-oss-120b) -- keeps the parallax spread honest.
+- **Iteration budget**: **N=5 mechanics sanity pass first** -- success
+  criterion is "the loop executed and logged four dimension scores + a diff
+  per iteration," NOT "scores changed" (the experiment metric is unchanged;
+  this is a harness shakedown, not a variant of the claim). N=10 only after
+  mechanics verify on a coupled substrate.
