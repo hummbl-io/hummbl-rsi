@@ -6,8 +6,8 @@ regenerate rather than hand-edit.
 
 | Directory | Purpose | Files |
 | --- | --- | ---: |
-| `architecture/` | specs, templates, option spaces, reference maps | 2 |
+| `architecture/` | specs, templates, option spaces, reference maps | 3 |
 | `audits/` | audits, inventories and scans | 2 |
 | `doctrine/` |  | 1 |
 | `policy/` | policies | 2 |
-| `research/` | research notes and digests | 5 |
+| `research/` | research notes and digests | 6 |
