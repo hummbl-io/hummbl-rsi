@@ -54,4 +54,4 @@ examples/               # RSI pattern examples in agent systems
 
 ## License
 
-MIT
+MIT. See [LICENSE](LICENSE).
