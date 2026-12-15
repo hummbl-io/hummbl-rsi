@@ -49,7 +49,7 @@ examples/               # RSI pattern examples in agent systems
 - [hummbl-aspi](../hummbl-aspi) -- Artificial Specific Intelligence (the tier most relevant to current RSI)
 - [hummbl-agi](../hummbl-agi) -- AGI readiness and governance
 - [hummbl-asi](../hummbl-asi) -- ASI containment and alignment
-- [hummbl-governance](https://github.com/hummbl-io/hummbl-governance) -- Runtime safety primitives
+- [hummbl-governance](https://github.com/hummbl-io/hummbl-governance) (internal repo — fleet members only) -- Runtime safety primitives
 - [hummbl-crucible](../hummbl-crucible) -- Agent maturity and trust scoring
 
 ## License

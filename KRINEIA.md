@@ -79,4 +79,4 @@ The primary chain at `_receipts/krineia/primary.jsonl` is bootstrapped with a ge
 
 ### Governance standard
 
-This repo follows the HUMMBL Repo Standard. See `hummbl-io/hummbl-governance/docs/standards/HUMMBL_REPO_STANDARD.md` for the canonical standard.
+This repo follows the HUMMBL Repo Standard. See `hummbl-io/hummbl-governance/docs/standards/HUMMBL_REPO_STANDARD.md` (internal repo — fleet members only) for the canonical standard.
