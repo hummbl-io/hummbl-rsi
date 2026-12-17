@@ -4,11 +4,11 @@
 
 Run the source syntax validation before opening a pull request:
 
-``powershell
-C:\Users\Owner\bin\python.cmd -m compileall src
-``
+```powershell
+python -m compileall src
+```
 
-The Gitea workflow runs the same compileall src command on pull requests and pushes to $base.
+The GitHub Actions workflow runs the same compileall src command on pull requests and pushes to the base branch.
 
 ## Pull Request Expectations
 
