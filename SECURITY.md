@@ -2,7 +2,7 @@
 
 ## Reporting
 
-Report suspected security issues privately to Reuben Bowlby at euben@hummbl.io.
+Report suspected security issues privately to Reuben Bowlby at reuben@hummbl.io.
 
 Do not open public issues for exploit details, private operational data, credentials, or sensitive research material.
 
