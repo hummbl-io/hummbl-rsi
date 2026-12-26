@@ -43,4 +43,4 @@ This document outlines the strategic direction and technical evolution of **humm
 
 ---
 
-_Copyright 2026 HUMMBL. All rights reserved._
+_Copyright 2026 Reuben Bowlby. All rights reserved._
